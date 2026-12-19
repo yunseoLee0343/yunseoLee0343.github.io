@@ -5,4 +5,4 @@ title: Tags
 <h1>Tags</h1>
 {% assign sorted_tags = site.tags | sort %}
 <div class="tags">{% for tag in sorted_tags %}<a class="tag" href="#{{ tag[0] | slugify }}">#{{ tag[0] | escape }} ({{ tag[1].size }})</a>{% else %}<p class="empty">No tags yet.</p>{% endfor %}</div>
-{% for tag in sorted_tags %}<section id="{{ tag[0] | slugify }}"><h2>#{{ tag[0] | escape }}</h2>{% include post-list.html posts=tag[1] %}</section>{% endfor %}
+{% for tag in sorted_tags %}<section id="{{ tag[0] | slugify }}"><h2>#{{ tag[0] | escape }}</h2>{% assign tagged_posts = tag[1] %}{% include post-list.html posts=tagged_posts %}</section>{% endfor %}
