@@ -13,11 +13,11 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="header"><div class="header-inner">
-<a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+<a class="brand" href="{{ '/index.html' | relative_url }}">{{ site.title }}</a>
 <nav aria-label="Main navigation">
-{% assign paths = '/,/posts/,/series/,/tags/,/about/,/search/' | split: ',' %}
+{% assign paths = '/index.html,/posts/,/series/,/tags/,/about/,/search/' | split: ',' %}
 {% assign labels = 'Home,Posts,Series,Tags,About,Search' | split: ',' %}
-{% for path in paths %}<a href="{{ path | relative_url }}"{% if page.url == path %} aria-current="page"{% endif %}>{{ labels[forloop.index0] }}</a>{% endfor %}
+{% for path in paths %}<a href="{{ path | relative_url }}"{% if page.url == path or page.url == '/' and forloop.first %} aria-current="page"{% endif %}>{{ labels[forloop.index0] }}</a>{% endfor %}
 <button id="theme-toggle" type="button" aria-label="Switch color theme">☀</button>
 </nav></div></header>
 <main id="main" class="main">{{ content }}</main>

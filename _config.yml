@@ -1,5 +1,5 @@
-title: Yoonseo.dev()
-author: Yoonseo Lee
+title: Yunseo.dev()
+author: Yunseo Lee
 description: Personal technical blog
 url: https://yunseolee0343.github.io
 baseurl: ""
@@ -17,3 +17,6 @@ exclude:
   - README.md
   - Gemfile
   - Gemfile.lock
+
+readme_index:
+  enabled: false
