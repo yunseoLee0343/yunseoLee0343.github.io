@@ -1,0 +1,8 @@
+{% for post in include.posts %}
+<article class="post">
+<h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+<p>{{ post.description | default: post.excerpt | strip_html | truncate: 260 | escape }}</p>
+<div class="meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y-%m-%d' }}</time>{% if post.series %} · <a href="{{ '/series/' | relative_url }}#{{ post.series | slugify }}">{{ post.series | escape }}</a>{% endif %}</div>
+{% include tags.html post=post %}
+</article>
+{% else %}<p class="empty">No posts yet.</p>{% endfor %}

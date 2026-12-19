@@ -1,0 +1,7 @@
+---
+layout: default
+title: Posts
+---
+<h1>Posts</h1>
+{% assign years = site.posts | group_by_exp: 'post', 'post.date | date: "%Y"' %}
+{% for year in years %}<h2>{{ year.name }}</h2><ul class="archive">{% for post in year.items %}<li><time>{{ post.date | date: '%m-%d' }}</time><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>{% endfor %}</ul>{% else %}<p class="empty">No posts yet.</p>{% endfor %}

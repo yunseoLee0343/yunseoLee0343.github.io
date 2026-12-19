@@ -1,0 +1,9 @@
+---
+layout: default
+title: Series
+---
+<h1>Series</h1>
+{% assign groups = site.posts | group_by: 'series' %}
+{% assign count = 0 %}
+{% for group in groups %}{% unless group.name == empty %}{% assign count = count | plus: 1 %}<section id="{{ group.name | slugify }}"><h2>{{ group.name | escape }}</h2>{% assign ordered = group.items | sort: 'date' %}{% include post-list.html posts=ordered %}</section>{% endunless %}{% endfor %}
+{% if count == 0 %}<p class="empty">No series yet.</p>{% endif %}

@@ -1,0 +1,11 @@
+---
+layout: default
+---
+<a class="back" href="{{ '/posts/' | relative_url }}">← All posts</a>
+<article class="article">
+<h1>{{ page.title | escape }}</h1>
+<p class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time> · {{ site.author }}</p>
+{% if page.series %}<p class="meta">Series: <a href="{{ '/series/' | relative_url }}#{{ page.series | slugify }}">{{ page.series | escape }}</a></p>{% endif %}
+{% include tags.html post=page %}
+<div class="article-body">{{ content }}</div>
+</article>
